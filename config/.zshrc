@@ -1,3 +1,4 @@
+typeset -U fpath
 autoload -Uz compinit && compinit -i
 
 autoload -Uz vcs_info
