@@ -29,7 +29,8 @@ cd ~/workspace/dotfiles
 ./scripts/setup.sh studio-mini
 ```
 
-The script will prompt for your password when needed.
+The script prompts for your password when needed and asks for a Git commit name
+or email if either is missing from your global Git configuration.
 
 ## After running the script
 

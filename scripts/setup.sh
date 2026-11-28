@@ -36,6 +36,18 @@ brew analytics off
 brew bundle --file "$DOTFILES_DIR/Brewfile"
 brew bundle check --file "$DOTFILES_DIR/Brewfile"
 
+# --- Git identity ---
+
+step "Configuring Git identity"
+for field in name email; do
+    value=$(git config --global --includes --get "user.$field" || true)
+    [[ -n "${value//[[:space:]]/}" ]] && continue
+    while [[ -z "${value//[[:space:]]/}" ]]; do
+        read -r -p "Git commit $field: " value
+    done
+    git config --global "user.$field" "$value"
+done
+
 # --- Dotfiles ---
 
 step "Copying dotfiles"
