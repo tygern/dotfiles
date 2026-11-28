@@ -40,18 +40,5 @@ osascript -e 'tell application "System Events" to set picture of every desktop t
 
 # --- Manual steps ---
 
-cat <<'EOF'
-
-============================================
-  Remaining manual steps:
-============================================
-
-  1. Set up a cloudflared tunnel:
-     https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/
-  2. Enable Screen Sharing via Remote Management:
-     (System Settings > General > Sharing > Remote Management)
-  3. Enable Remote Login (SSH):
-     (System Settings > General > Sharing > Remote Login)
-  4. Open Docker to complete installation
-
-EOF
+echo
+cat "$DOTFILES_DIR/headless-steps.txt"

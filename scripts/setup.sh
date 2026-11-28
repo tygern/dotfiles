@@ -90,36 +90,7 @@ defaults write com.apple.WindowManager StandardHideWidgets -int 1
 defaults write com.apple.controlcenter "NSStatusItem Visible Sound" -bool true
 killall ControlCenter
 
-# --- SSH key ---
-
-step "Generating SSH key"
-if [[ ! -f ~/.ssh/id_rsa ]]; then
-    ssh-keygen -q -N "" -f ~/.ssh/id_rsa
-fi
-pbcopy < ~/.ssh/id_rsa.pub
-
 # --- Manual steps ---
 
-cat <<'EOF'
-
-============================================
-  Remaining manual steps:
-============================================
-
-  1. Finder: add Home and ~/workspace to sidebar, remove Recents, Shared, and Documents
-  2. Keyboard: remove Cmd-Shift-A and Cmd-Shift-M shortcuts
-     (System Settings > Keyboard > Keyboard Shortcuts)
-  3. Paste SSH public key (already in clipboard) into GitHub: https://github.com/settings/keys
-  4. Install Quota Monitor after registering the SSH key:
-     (src=$(mktemp -d) && trap 'rm -rf "$src"' EXIT && git clone --quiet --depth 1 --branch main git@github.com:initialcapacity/quota-monitor.git "$src" && /bin/bash "$src/install.sh")
-     Sign in with claude or codex, then choose Refresh in Quota Monitor.
-  5. Install Rex from the private beta download.
-  6. Sign in to Cloudflare with cf auth login.
-  7. JetBrains settings:
-       - Editor font size 15
-       - Tab limit 4
-       - Disable parameter name hints
-       - Remove status bar and navigation bar
-  8. Log out for the system preferences changes to take effect
-
-EOF
+echo
+cat "$DOTFILES_DIR/manual-steps.txt"

@@ -12,6 +12,8 @@
    ```shell
    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
    ```
+   Follow the installer’s “Next steps” to add Homebrew to your shell, then run
+   `brew --version` in the terminal you’ll use for setup.
 1. Clone this repo
    ```shell
    mkdir -p ~/workspace
@@ -20,16 +22,18 @@
 
 ## Run the script
 
+Replace `studio-mini` with your machine name.
+
 ```shell
 cd ~/workspace/dotfiles
-./scripts/setup.sh <machine-name>
+./scripts/setup.sh studio-mini
 ```
 
 The script will prompt for your password when needed.
 
 ## After running the script
 
-Follow the remaining manual steps printed by the script.
+The script prints the [remaining manual steps](manual-steps.txt) when it finishes.
 
 ## Headless setup
 
@@ -39,4 +43,4 @@ For headless machines, run the headless script after the main setup:
 ./scripts/headless.sh
 ```
 
-Follow the remaining manual steps printed by the script.
+The script prints the [remaining manual steps](headless-steps.txt) when it finishes.
