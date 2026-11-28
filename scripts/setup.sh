@@ -51,13 +51,6 @@ cp "$DOTFILES_DIR/config/ghw.zsh" ~/.config/ghw.zsh
 cp "$DOTFILES_DIR/config/doc.zsh" ~/.config/doc.zsh
 cp "$DOTFILES_DIR/config/book.zsh" ~/.config/book.zsh
 
-# --- /etc/paths ---
-
-step "Adding ~/bin to /etc/paths"
-if ! grep -qxF "$HOME/bin" /etc/paths; then
-    echo "$HOME/bin" | sudo tee -a /etc/paths
-fi
-
 # --- System preferences ---
 
 step "Configuring system preferences"

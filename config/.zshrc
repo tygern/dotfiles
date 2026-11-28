@@ -1,3 +1,6 @@
+typeset -U path
+path+=("$HOME/bin")
+
 typeset -U fpath
 autoload -Uz compinit && compinit -i
 
