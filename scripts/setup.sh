@@ -52,6 +52,9 @@ cp "$DOTFILES_DIR/config/book.zsh" ~/.config/book.zsh
 
 step "Configuring system preferences"
 
+# Rex: terminal font size in points
+defaults write com.superlogical.rex 'Workspace.terminalFontPointSize' -float 15
+
 # Dock: auto-hide
 defaults write com.apple.dock autohide -bool true
 
@@ -110,7 +113,7 @@ cat <<'EOF'
   4. Install Quota Monitor after registering the SSH key:
      (src=$(mktemp -d) && trap 'rm -rf "$src"' EXIT && git clone --quiet --depth 1 --branch main git@github.com:initialcapacity/quota-monitor.git "$src" && /bin/bash "$src/install.sh")
      Sign in with claude or codex, then choose Refresh in Quota Monitor.
-  5. Install Rex from the private beta download and set its terminal font to 15 pt.
+  5. Install Rex from the private beta download.
   6. Sign in to Cloudflare with cf auth login.
   7. JetBrains settings:
        - Editor font size 15

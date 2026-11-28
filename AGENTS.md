@@ -22,7 +22,7 @@ This repo automates macOS setup for a new machine. The main files are:
 
 - **System preferences:** Use `defaults write` for most settings. Many require a logout to take effect.
 - **Dock management:** Use `dockutil` (in Brewfile). Finder and Trash are permanent dock items — do not try to add them, only add other items.
-- **Rex:** Install from the private beta and set the terminal font to 15 pt manually.
+- **Rex:** Install from the private beta manually. Setup sets the terminal font to 15 pt using the `Workspace.terminalFontPointSize` preference in `com.superlogical.rex`.
 - **Quota Monitor:** Its installer builds with Go and requires SSH access to the private repo. Keep installation in the manual checklist after GitHub SSH key registration.
 - **Finder sidebar:** `mysides` is deprecated and disabled in Homebrew (as of Oct 2025). This step is manual.
 - **Widget/Control Center settings:** stored in `com.apple.WindowManager` and `com.apple.controlcenter`.
