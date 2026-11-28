@@ -21,11 +21,6 @@ step "Installing Homebrew packages"
 brew bundle --file "$DOTFILES_DIR/Brewfile.headless"
 brew bundle check --file "$DOTFILES_DIR/Brewfile.headless"
 
-# --- Dotfiles ---
-
-step "Copying dotfiles"
-cp "$DOTFILES_DIR/config/.tmux-headless.conf" ~/.tmux.conf
-
 # --- Power management ---
 
 step "Configuring power management"
@@ -57,6 +52,6 @@ cat <<'EOF'
      (System Settings > General > Sharing > Remote Management)
   3. Enable Remote Login (SSH):
      (System Settings > General > Sharing > Remote Login)
-  4. Open Docker and Ghostty to complete installation
+  4. Open Docker to complete installation
 
 EOF

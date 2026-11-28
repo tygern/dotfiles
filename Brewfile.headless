@@ -1,4 +1,2 @@
 brew "cloudflared"
 brew "htop"
-
-cask "claude-code"
