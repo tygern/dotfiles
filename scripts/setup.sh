@@ -62,8 +62,10 @@ cp "$DOTFILES_DIR/config/book.zsh" ~/.config/book.zsh
 
 step "Configuring system preferences"
 
-# Rex: terminal font size in points
+# Rex: 15 pt terminal font and left-side toolbar
 defaults write com.superlogical.rex 'Workspace.terminalFontPointSize' -float 15
+defaults write com.superlogical.rex 'Workspace.tabStyle' -string vertical
+defaults write com.superlogical.rex 'Workspace.sidebarPosition' -string left
 
 # Dock: auto-hide
 defaults write com.apple.dock autohide -bool true
