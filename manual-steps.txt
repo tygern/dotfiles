@@ -10,11 +10,10 @@
   4. Install Quota Monitor after registering the SSH key:
      (src=$(mktemp -d) && trap 'rm -rf "$src"' EXIT && git clone --quiet --depth 1 --branch main git@github.com:initialcapacity/quota-monitor.git "$src" && /bin/bash "$src/install.sh")
      Sign in with claude or codex, then choose Refresh in Quota Monitor.
-  5. Install Rex from the private beta download.
-  6. Sign in to Cloudflare with cf auth login.
-  7. JetBrains settings:
+  5. Sign in to Cloudflare with cf auth login.
+  6. JetBrains settings:
        - Editor font size 15
        - Tab limit 4
        - Disable parameter name hints
        - Remove status bar and navigation bar
-  8. Log out for the system preferences changes to take effect
+  7. Log out for the system preferences changes to take effect

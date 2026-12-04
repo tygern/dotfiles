@@ -36,6 +36,21 @@ brew analytics off
 brew bundle --file "$DOTFILES_DIR/Brewfile"
 brew bundle check --file "$DOTFILES_DIR/Brewfile"
 
+# --- Rex ---
+
+step "Installing Rex"
+if [[ -d /Applications/Rex.app ]]; then
+    echo "Rex is already installed."
+else
+    rex_tmp=$(mktemp -d)
+    curl -fL -o "$rex_tmp/rex.dmg" https://blob.superlogical.com/download/rex-app/stable/latest.dmg
+    mkdir "$rex_tmp/mnt"
+    diskutil image attach --mountOptions nobrowse --readOnly --mountPoint "$rex_tmp/mnt" "$rex_tmp/rex.dmg"
+    cp -R "$rex_tmp/mnt/Rex.app" /Applications/
+    diskutil eject "$rex_tmp/mnt"
+    rm -rf "$rex_tmp"
+fi
+
 # --- Git identity ---
 
 step "Configuring Git identity"
