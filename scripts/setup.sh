@@ -126,6 +126,15 @@ defaults write NSGlobalDomain com.apple.keyboard.fnState -bool true
 defaults write NSGlobalDomain KeyRepeat -int 2
 defaults write NSGlobalDomain InitialKeyRepeat -int 15
 
+# Disable Terminal's man-page Services (Cmd-Shift-M and Cmd-Shift-A).
+for service in 'Open man Page in Terminal - openManPage' 'Search man Page Index in Terminal - searchManPages'; do
+    defaults write pbs NSServicesStatus -dict-add "com.apple.Terminal - $service" '<dict>
+        <key>enabled_context_menu</key><false/>
+        <key>enabled_services_menu</key><false/>
+        <key>presentation_modes</key><dict><key>ContextMenu</key><false/><key>ServicesMenu</key><false/></dict>
+    </dict>'
+done
+
 # Window tiling: merge only these three native shortcuts, preserving all others.
 set_window_shortcut() {
     local id=$1 character=$2 keycode=$3 modifiers=$4
