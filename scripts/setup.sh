@@ -38,18 +38,42 @@ brew bundle check --file "$DOTFILES_DIR/Brewfile"
 
 # --- Rex ---
 
-step "Installing Rex"
-if [[ -d /Applications/Rex.app ]]; then
-    echo "Rex is already installed."
-else
-    rex_tmp=$(mktemp -d)
+install_rex() (
+    verify_rex() {
+        # Require Superlogical's Apple-issued Developer ID Application signature.
+        codesign --verify --deep --strict -R='anchor apple generic and identifier "com.superlogical.rex" and certificate 1[field.1.2.840.113635.100.6.2.6] exists and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = "AG92C3PT77"' "$1"
+    }
+
+    if [[ -e /Applications/Rex.app || -L /Applications/Rex.app ]]; then
+        if ! verify_rex /Applications/Rex.app; then
+            echo "Existing /Applications/Rex.app failed verification. Move it aside and re-run setup." >&2
+            return 1
+        fi
+        echo "Rex is already installed."
+        return 0
+    fi
+
+    # Stage on the destination volume so the final rename is atomic.
+    rex_tmp=$(mktemp -d /Applications/.rex-install.XXXXXX)
+    cleanup_rex() {
+        if [[ -d "$rex_tmp/mnt" ]] && ! diskutil eject "$rex_tmp/mnt"; then
+            echo "Could not eject the Rex image; leaving $rex_tmp for manual cleanup." >&2
+            exit 1
+        fi
+        rm -rf "$rex_tmp"
+    }
+    trap cleanup_rex EXIT
+    trap 'exit 1' HUP INT TERM
+
     curl -fL -o "$rex_tmp/rex.dmg" https://blob.superlogical.com/download/rex-app/stable/latest.dmg
-    mkdir "$rex_tmp/mnt"
     diskutil image attach --mountOptions nobrowse --readOnly --mountPoint "$rex_tmp/mnt" "$rex_tmp/rex.dmg"
-    cp -R "$rex_tmp/mnt/Rex.app" /Applications/
-    diskutil eject "$rex_tmp/mnt"
-    rm -rf "$rex_tmp"
-fi
+    ditto "$rex_tmp/mnt/Rex.app" "$rex_tmp/Rex.app"
+    verify_rex "$rex_tmp/Rex.app"
+    mv "$rex_tmp/Rex.app" /Applications/
+)
+
+step "Installing Rex"
+install_rex
 
 # --- Git identity ---
 
