@@ -31,13 +31,6 @@ sudo pmset -c sleep 0
 # Restart automatically after power failure
 sudo pmset -a autorestart 1
 
-# --- System preferences ---
-
-step "Configuring system preferences"
-
-# Desktop: black background
-osascript -e 'tell application "System Events" to set picture of every desktop to "/Library/Desktop Pictures/Solid Colors/Black.png"'
-
 # --- Manual steps ---
 
 echo
