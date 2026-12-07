@@ -126,6 +126,20 @@ defaults write NSGlobalDomain com.apple.keyboard.fnState -bool true
 defaults write NSGlobalDomain KeyRepeat -int 2
 defaults write NSGlobalDomain InitialKeyRepeat -int 15
 
+# Window tiling: merge only these three native shortcuts, preserving all others.
+set_window_shortcut() {
+    local id=$1 character=$2 keycode=$3 modifiers=$4
+    defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add "$id" "
+        <dict><key>enabled</key><true/><key>value</key><dict>
+            <key>type</key><string>standard</string>
+            <key>parameters</key><array><integer>$character</integer><integer>$keycode</integer><integer>$modifiers</integer></array>
+        </dict></dict>"
+}
+# macOS includes the function-key bit for arrows; no extra Fn press is needed.
+set_window_shortcut 240 65535 123 10223616  # Tile Left Half:  Ctrl-Opt-Cmd-Left
+set_window_shortcut 241 65535 124 10223616  # Tile Right Half: Ctrl-Opt-Cmd-Right
+set_window_shortcut 237   109  46  1835008  # Fill:            Ctrl-Opt-Cmd-M
+
 # Sound: disable UI sound effects
 defaults write com.apple.systemsound "com.apple.sound.uiaudio.enabled" -int 0
 
