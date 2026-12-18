@@ -43,11 +43,13 @@ cd ~/workspace/dotfiles
 ```
 
 The script prompts for your password when needed and asks for a Git commit name
-or email if either is missing from your global Git configuration.
+or email if either is missing from your global Git configuration. It then signs
+in to GitHub and installs Quota Monitor, skipping either if already done.
 
 ## After running the script
 
-The script prints the [remaining manual steps](manual-steps.txt) when it finishes.
+The script prints the [remaining manual steps](manual-steps.txt) when it finishes
+and offers to log out.
 
 ## Headless setup
 

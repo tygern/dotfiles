@@ -125,7 +125,31 @@ defaults write com.apple.WindowManager StandardHideWidgets -int 1
 defaults write com.apple.controlcenter "NSStatusItem Visible Sound" -bool true
 killall ControlCenter
 
+# --- Sign in to services ---
+
+step "Signing in to GitHub"
+if gh auth status &>/dev/null; then
+    echo "Already signed in."
+else
+    echo "Follow the prompts to upload an existing SSH key or generate a new one."
+    gh auth login --git-protocol ssh
+fi
+
+step "Installing Quota Monitor"
+if [[ -e ~/Applications/"Quota Monitor.app" || -e "/Applications/Quota Monitor.app" ]]; then
+    echo "Already installed."
+else
+    (src=$(mktemp -d) && trap 'rm -rf "$src"' EXIT && git clone --quiet --depth 1 --branch main git@github.com:initialcapacity/quota-monitor.git "$src" && /bin/bash "$src/install.sh")
+    echo "Sign in with claude or codex, then choose Refresh in Quota Monitor."
+fi
+
 # --- Manual steps ---
 
 echo
 cat "$DOTFILES_DIR/manual-steps.txt"
+
+echo
+read -r -p "Log out now? [y/N] " answer
+if [[ $answer =~ ^[Yy]$ ]]; then
+    osascript -e 'tell application "System Events" to log out'
+fi
