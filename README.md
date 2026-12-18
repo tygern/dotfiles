@@ -1,5 +1,18 @@
 # Machine setup
 
+## Quick start
+
+After signing in to your work account and iCloud, run this in Terminal.
+Replace `studio-mini` with your machine name.
+
+```shell
+curl -fsSL https://raw.githubusercontent.com/tygern/dotfiles/main/scripts/bootstrap.sh | bash -s studio-mini
+```
+
+The script installs the command line tools (click Install when the dialog
+appears), Homebrew, and this repo, then runs the setup script. It is safe to
+rerun. To set up by hand instead, follow the steps below.
+
 ## Before running the script
 
 1. Sign in to work account
