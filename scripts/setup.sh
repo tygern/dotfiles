@@ -134,6 +134,8 @@ else
     echo "Follow the prompts to upload an existing SSH key or generate a new one."
     gh auth login --git-protocol ssh
 fi
+# The bootstrap clones over HTTPS before an SSH key exists; push over SSH from now on.
+git -C "$DOTFILES_DIR" remote set-url origin git@github.com:tygern/dotfiles.git
 
 step "Installing Quota Monitor"
 if [[ -e ~/Applications/"Quota Monitor.app" || -e "/Applications/Quota Monitor.app" ]]; then
